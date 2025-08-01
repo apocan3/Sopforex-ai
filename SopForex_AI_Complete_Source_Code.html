@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SopForex AI - Advanced AI Platform</title>
+    <meta name="description" content="Gelişmiş AI teknolojileri ile güçlendirilmiş sohbet platformu. Multi-AI entegrasyonu, Photo Editor AI, Design AI Pro özellikleri.">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#3b82f6">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="SopForex AI">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        border: "hsl(var(--border))",
+                        input: "hsl(var(--input))",
+                        ring: "hsl(var(--ring))",
+                        background: "hsl(var(--background))",
+                        foreground: "hsl(var(--foreground))",
+                        primary: {
+                            DEFAULT: "hsl(var(--primary))",
+                            foreground: "hsl(var(--primary-foreground))",
+                        },
+                        secondary: {
+                            DEFAULT: "hsl(var(--secondary))",
+                            foreground: "hsl(var(--secondary-foreground))",
+                        },
+                        destructive: {
+                            DEFAULT: "hsl(var(--destructive))",
+                            foreground: "hsl(var(--destructive-foreground))",
+                        },
+                        muted: {
+                            DEFAULT: "hsl(var(--muted))",
+                            foreground: "hsl(var(--muted-foreground))",
+                        },
+                        accent: {
+                            DEFAULT: "hsl(var(--accent))",
+                            foreground: "hsl(var(--accent-foreground))",
+                        },
+                        popover: {
+                            DEFAULT: "hsl(var(--popover))",
+                            foreground: "hsl(var(--popover-foreground))",
+                        },
+                        card: {
+                            DEFAULT: "hsl(var(--card))",
+                            foreground: "hsl(var(--card-foreground))",
+                        },
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        :root {
+            --background: 0 0% 100%;
+            --foreground: 240 10% 3.9%;
+            --card: 0 0% 100%;
+            --card-foreground: 240 10% 3.9%;
+            --popover: 0 0% 100%;
+            --popover-foreground: 240 10% 3.9%;
+            --primary: 240 5.9% 10%;
+            --primary-foreground: 0 0% 98%;
+            --secondary: 240 4.8% 95.9%;
+            --secondary-foreground: 240 5.9% 10%;
+            --muted: 240 4.8% 95.9%;
+            --muted-foreground: 240 3.8% 46.1%;
+            --accent: 240 4.8% 95.9%;
+            --accent-foreground: 240 5.9% 10%;
+            --destructive: 0 84.2% 60.2%;
+            --destructive-foreground: 0 0% 98%;
+            --border: 240 5.9% 90%;
+            --input: 240 5.9% 90%;
+            --ring: 240 5.9% 10%;
+        }
+
+        .dark {
+            --background: 240 10% 3.9%;
+            --foreground: 0 0% 98%;
+            --card: 240 10% 3.9%;
+            --card-foreground: 0 0% 98%;
+            --popover: 240 10% 3.9%;
+            --popover-foreground: 0 0% 98%;
+            --primary: 0 0% 98%;
+            --primary-foreground: 240 5.9% 10%;
+            --secondary: 240 3.7% 15.9%;
+            --secondary-foreground: 0 0% 98%;
+            --muted: 240 3.7% 15.9%;
+            --muted-foreground: 240 5% 64.9%;
+            --accent: 240 3.7% 15.9%;
+            --accent-foreground: 0 0% 98%;
+            --destructive: 0 62.8% 30.6%;
+            --destructive-foreground: 0 0% 98%;
+            --border: 240 3.7% 15.9%;
+            --input: 240 3.7% 15.9%;
+            --ring: 240 4.9% 83.9%;
+        }
+
+        * {
+            border-color: hsl(var(--border));
+            transition-duration: 0.15s !important;
+            animation-duration: 0.15s !important;
+        }
+
+        body {
+            background-color: hsl(var(--background));
+            color: hsl(var(--foreground));
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        }
+
+        .typing-dot {
+            animation: typingBounce 0.8s infinite ease-in-out;
+        }
+
+        .typing-dot:nth-child(1) { animation-delay: 0s; }
+        .typing-dot:nth-child(2) { animation-delay: 0.1s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.2s; }
+
+        @keyframes typingBounce {
+            0%, 60%, 100% { transform: translateY(0); }
+            30% { transform: translateY(-4px); }
+        }
+
+        .gradient-pulse {
+            background: linear-gradient(45deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+            background-size: 400% 400%;
+            animation: gradientShift 2s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .chat-message {
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .ai-personality-card {
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .ai-personality-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px -8px rgba(0, 0, 0, 0.2);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-up {
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 640px) {
+            .mobile-safe {
+                max-width: 100%;
+                overflow-x: hidden;
+                word-break: break-word;
+            }
+        }
+
+        /* Custom scrollbar */
+        .custom-scrollbar {
+            scrollbar-width: thin;
+            scrollbar-color: hsl(var(--muted)) transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: hsl(var(--muted));
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-background text-foreground">
+    <div id="app"></div>
+
+    <!-- React and other dependencies -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback, useMemo } = React;
+
+        // Utility functions
+        const cn = (...classes) => classes.filter(Boolean).join(' ');
+
+        // Theme provider
+        const ThemeContext = React.createContext();
+        
+        function ThemeProvider({ children }) {
+            const [theme, setTheme] = useState(() => {
+                const stored = localStorage.getItem('theme');
+                return stored || 'light';
+            });
+
+            useEffect(() => {
+                const root = window.document.documentElement;
+                root.classList.remove('light', 'dark');
+                root.classList.add(theme);
+                localStorage.setItem('theme', theme);
+            }, [theme]);
+
+            const toggleTheme = () => {
+                setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            };
+
+            return (
+                <ThemeContext.Provider value={{ theme, toggleTheme }}>
+                    {children}
+                </ThemeContext.Provider>
+            );
+        }
+
+        // UI Components
+        function Button({ children, onClick, variant = 'default', size = 'default', className = '', disabled = false, ...props }) {
+            const baseClasses = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+            
+            const variants = {
+                default: "bg-primary text-primary-foreground hover:bg-primary/90",
+                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+                outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+                secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+                ghost: "hover:bg-accent hover:text-accent-foreground",
+                link: "text-primary underline-offset-4 hover:underline"
+            };
+
+            const sizes = {
+                default: "h-10 px-4 py-2",
+                sm: "h-9 rounded-md px-3",
+                lg: "h-11 rounded-md px-8",
+                icon: "h-10 w-10"
+            };
+
+            return (
+                <button
+                    className={cn(baseClasses, variants[variant], sizes[size], className)}
+                    onClick={onClick}
+                    disabled={disabled}
+                    {...props}
+                >
+                    {children}
+                </button>
+            );
+        }
+
+        function Card({ children, className = '', ...props }) {
+            return (
+                <div className={cn("rounded-lg border bg-card text-card-foreground shadow-sm", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardHeader({ children, className = '', ...props }) {
+            return (
+                <div className={cn("flex flex-col space-y-1.5 p-6", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardTitle({ children, className = '', ...props }) {
+            return (
+                <div className={cn("text-2xl font-semibold leading-none tracking-tight", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardDescription({ children, className = '', ...props }) {
+            return (
+                <div className={cn("text-sm text-muted-foreground", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardContent({ children, className = '', ...props }) {
+            return (
+                <div className={cn("p-6 pt-0", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function Input({ className = '', ...props }) {
+            return (
+                <input
+                    className={cn(
+                        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                        className
+                    )}
+                    {...props}
+                />
+            );
+        }
+
+        function Textarea({ className = '', ...props }) {
+            return (
+                <textarea
+                    className={cn(
+                        "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                        className
+                    )}
+                    {...props}
+                />
+            );
+        }
+
+        function Badge({ children, variant = 'default', className = '' }) {
+            const variants = {
+                default: "bg-primary text-primary-foreground hover:bg-primary/80",
+                secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/80",
+                outline: "text-foreground border border-input"
+            };
+
+            return (
+                <div className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", variants[variant], className)}>
+                    {children}
+                </div>
+            );
+        }
+
+        // AI Personality data
+        const AI_PERSONALITIES = [
+            {
+                id: 'code-wizard',
+                name: 'Kod Sihirbazı',
+                icon: '🧙‍♂️',
+                description: 'Büyülü programlama çözümleri',
+                gradient: 'from-purple-500 to-pink-500',
+                personality: 'Programlamada sihirli çözümler üretir.'
+            },
+            {
+                id: 'vision-ai',
+                name: 'Görü AI',
+                icon: '👁️',
+                description: 'Fotoğraf analizi ve görsel zeka',
+                gradient: 'from-blue-500 to-cyan-500',
+                personality: 'Görsel analiz ve fotoğraf işleme uzmanı.'
+            },
+            {
+                id: 'storyteller',
+                name: 'Hikayeci',
+                icon: '📖',
+                description: 'Kitap okuma ve hikaye anlatma',
+                gradient: 'from-amber-500 to-orange-500',
+                personality: 'Kitap okur ve hikayeler anlatır.'
+            },
+            {
+                id: 'researcher',
+                name: 'Araştırmacı',
+                icon: '🔬',
+                description: 'Derinlemesine web araştırması',
+                gradient: 'from-green-500 to-emerald-500',
+                personality: 'Detaylı araştırma ve analiz yapar.'
+            },
+            {
+                id: 'creative-soul',
+                name: 'Yaratıcı Ruh',
+                icon: '🎨',
+                description: 'Sanat ve tasarım projeleri',
+                gradient: 'from-pink-500 to-rose-500',
+                personality: 'Yaratıcı projeler ve sanat eserleri üretir.'
+            },
+            {
+                id: 'friendly-companion',
+                name: 'Samimi Arkadaş',
+                icon: '🤗',
+                description: 'Dostane sohbet ve destek',
+                gradient: 'from-yellow-500 to-amber-500',
+                personality: 'Dostane ve destekleyici bir arkadaş.'
+            },
+            {
+                id: 'photo-editor',
+                name: 'Foto Edit AI',
+                icon: '🎨✨',
+                description: 'Lightroom/Photoshop rakibi düzenleme',
+                gradient: 'from-indigo-500 to-purple-500',
+                personality: 'Profesyonel fotoğraf düzenleme uzmanı.'
+            },
+            {
+                id: 'design-ai',
+                name: 'Design AI Pro',
+                icon: '🎯',
+                description: 'Minimalist profesyonel tasarım uzmanı',
+                gradient: 'from-teal-500 to-blue-500',
+                personality: 'Minimalist ve profesyonel tasarım uzmanı.'
+            }
+        ];
+
+        // Mock AI response function
+        function generateAIResponse(message, personality = 'friendly-companion') {
+            const responses = {
+                'code-wizard': [
+                    "🧙‍♂️ Büyülü bir çözüm buldum! İşte kodun:",
+                    "✨ Sihirli programlama büyüsü ile çözüyorum...",
+                    "🔮 Kod kristal küremde belirti! Hemen yazıyorum:"
+                ],
+                'vision-ai': [
+                    "👁️ Görsel analiz yapıyorum... İlginç detaylar görüyorum!",
+                    "🔍 Fotoğrafınızı inceliyorum ve şunu fark ediyorum:",
+                    "📸 Görsel zeka devrede! Analiz sonuçlarım:"
+                ],
+                'storyteller': [
+                    "📖 Bir zamanlar, uzak diyarlarda...",
+                    "🎭 Size harika bir hikaye anlatayım:",
+                    "📚 Bu konuda muhteşem bir kitap var, dinleyin:"
+                ],
+                'researcher': [
+                    "🔬 Derinlemesine araştırma yapıyorum...",
+                    "📊 Veriler şunu gösteriyor:",
+                    "🔍 Kapsamlı analiz sonucum:"
+                ],
+                'creative-soul': [
+                    "🎨 Yaratıcı ruhum coştu! İşte fikirlerim:",
+                    "✨ Sanatsal ilhamım şöyle:",
+                    "🌈 Renkli dünyamdan size:"
+                ],
+                'friendly-companion': [
+                    "🤗 Tabii canım! Sana yardım etmek için buradayım.",
+                    "😊 Ne güzel bir soru! Hemen cevaplayayım:",
+                    "💕 Seninle sohbet etmek çok keyifli!"
+                ],
+                'photo-editor': [
+                    "🎨✨ Fotoğrafınızı profesyonel düzeyde düzenliyorum!",
+                    "📷 Lightroom kalitesinde bir düzenleme yapacağım:",
+                    "✨ Fotoğraf editör modunda! Muhteşem sonuçlar geliyor:"
+                ],
+                'design-ai': [
+                    "🎯 Minimalist tasarım anlayışımla yaklaşıyorum:",
+                    "💼 Profesyonel tasarım önerilerim:",
+                    "✨ Sade ve etkili bir tasarım hazırlıyorum:"
+                ]
+            };
+
+            const personalityResponses = responses[personality] || responses['friendly-companion'];
+            const randomResponse = personalityResponses[Math.floor(Math.random() * personalityResponses.length)];
+            
+            // Simulate more contextual responses
+            let contextualResponse = "";
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('kod') || lowerMessage.includes('program')) {
+                contextualResponse = "İşte size yardımcı olacak kod örnekleri ve açıklamalar:";
+            } else if (lowerMessage.includes('fotoğraf') || lowerMessage.includes('resim')) {
+                contextualResponse = "Görsel analiz yapıyorum ve fotoğrafınız hakkında şunları söyleyebilirim:";
+            } else if (lowerMessage.includes('tasarım') || lowerMessage.includes('design')) {
+                contextualResponse = "Profesyonel tasarım önerilerim şöyle:";
+            } else if (lowerMessage.includes('hikaye') || lowerMessage.includes('kitap')) {
+                contextualResponse = "Size muhteşem bir hikaye anlatabilirim:";
+            } else {
+                contextualResponse = "Bu konuda size şunları önerebilirim:";
+            }
+
+            return `${randomResponse}\n\n${contextualResponse}\n\n• Sorununuzu anladım ve çözüm üzerinde çalışıyorum\n• Size en iyi yardımı sağlamak için elimden geleni yapacağım\n• Başka sorularınız varsa çekinmeden sorun!\n\nNe dersiniz, detaya inelim mi? 😊`;
+        }
+
+        // Main Chat Component
+        function ChatInterface() {
+            const [messages, setMessages] = useState([]);
+            const [inputMessage, setInputMessage] = useState('');
+            const [selectedPersonality, setSelectedPersonality] = useState('friendly-companion');
+            const [isTyping, setIsTyping] = useState(false);
+            const [showPersonalities, setShowPersonalities] = useState(true);
+            const [settings, setSettings] = useState({
+                darkMode: false,
+                notifications: true,
+                autoScroll: true
+            });
+            const messagesEndRef = useRef(null);
+            const { theme, toggleTheme } = React.useContext(ThemeContext);
+
+            const scrollToBottom = () => {
+                if (settings.autoScroll && messagesEndRef.current) {
+                    messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            useEffect(() => {
+                scrollToBottom();
+            }, [messages]);
+
+            const selectedPersonalityData = AI_PERSONALITIES.find(p => p.id === selectedPersonality);
+
+            const handleSendMessage = async () => {
+                if (!inputMessage.trim()) return;
+
+                const userMessage = {
+                    id: Date.now(),
+                    text: inputMessage,
+                    sender: 'user',
+                    timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                setMessages(prev => [...prev, userMessage]);
+                setInputMessage('');
+                setIsTyping(true);
+
+                // Hide personalities after first message
+                if (messages.length === 0) {
+                    setShowPersonalities(false);
+                }
+
+                // Simulate AI thinking time
+                await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
+
+                const aiResponse = generateAIResponse(inputMessage, selectedPersonality);
+                const aiMessage = {
+                    id: Date.now() + 1,
+                    text: aiResponse,
+                    sender: 'ai',
+                    personality: selectedPersonalityData,
+                    timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                setIsTyping(false);
+                setMessages(prev => [...prev, aiMessage]);
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                }
+            };
+
+            const PersonalityCard = ({ personality, isSelected, onClick }) => (
+                <Card 
+                    className={cn(
+                        "ai-personality-card cursor-pointer transition-all duration-200 hover:shadow-lg hover:-translate-y-1",
+                        isSelected ? "ring-2 ring-primary shadow-lg" : ""
+                    )}
+                    onClick={onClick}
+                >
+                    <CardContent className="p-4">
+                        <div className={cn("w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-3 bg-gradient-to-r", personality.gradient)}>
+                            {personality.icon}
+                        </div>
+                        <h3 className="font-semibold text-sm mb-1">{personality.name}</h3>
+                        <p className="text-xs text-muted-foreground">{personality.description}</p>
+                    </CardContent>
+                </Card>
+            );
+
+            const TypingIndicator = () => (
+                <div className="flex items-center gap-1 p-3">
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <span className="ml-2 text-sm text-muted-foreground">
+                        {selectedPersonalityData.name} yazıyor...
+                    </span>
+                </div>
+            );
+
+            return (
+                <div className="flex flex-col h-screen bg-background">
+                    {/* Header */}
+                    <header className="flex items-center justify-between p-4 border-b bg-card">
+                        <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                                🤖
+                            </div>
+                            <div>
+                                <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                    SopForex AI
+                                </h1>
+                                <p className="text-sm text-muted-foreground">Advanced AI Platform</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Button variant="ghost" size="icon" onClick={toggleTheme}>
+                                {theme === 'light' ? '🌙' : '☀️'}
+                            </Button>
+                            <Badge variant="secondary">
+                                {selectedPersonalityData.name}
+                            </Badge>
+                        </div>
+                    </header>
+
+                    {/* AI Personalities Selection */}
+                    {showPersonalities && (
+                        <div className="p-4 bg-muted/30 border-b">
+                            <h2 className="text-lg font-semibold mb-4 text-center">🤖 AI Kişilik Seçimi</h2>
+                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                                {AI_PERSONALITIES.map((personality) => (
+                                    <PersonalityCard
+                                        key={personality.id}
+                                        personality={personality}
+                                        isSelected={selectedPersonality === personality.id}
+                                        onClick={() => setSelectedPersonality(personality.id)}
+                                    />
+                                ))}
+                            </div>
+                            <p className="text-center text-sm text-muted-foreground mt-4">
+                                🎯 Konuşma tarzınızı seçin ve sohbete başlayın!
+                            </p>
+                        </div>
+                    )}
+
+                    {/* Messages Area */}
+                    <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                        {messages.length === 0 && !showPersonalities && (
+                            <div className="text-center py-8">
+                                <div className="text-6xl mb-4">🤖</div>
+                                <h3 className="text-xl font-semibold mb-2">SopForex AI'a Hoş Geldiniz!</h3>
+                                <p className="text-muted-foreground">
+                                    Seçtiğiniz AI kişiliği: <strong>{selectedPersonalityData.name}</strong>
+                                </p>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    Sorularınızı yazın ve akıllı yanıtlar alın! 💭
+                                </p>
+                            </div>
+                        )}
+
+                        {messages.map((message) => (
+                            <div key={message.id} className={cn("flex fade-in", message.sender === 'user' ? 'justify-end' : 'justify-start')}>
+                                <div className={cn(
+                                    "max-w-[70%] rounded-lg p-3 chat-message",
+                                    message.sender === 'user' 
+                                        ? 'bg-primary text-primary-foreground' 
+                                        : 'bg-muted'
+                                )}>
+                                    {message.sender === 'ai' && message.personality && (
+                                        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-border/50">
+                                            <span className="text-lg">{message.personality.icon}</span>
+                                            <span className="text-sm font-medium">{message.personality.name}</span>
+                                        </div>
+                                    )}
+                                    <div className="whitespace-pre-wrap">{message.text}</div>
+                                    <div className="text-xs opacity-70 mt-1">
+                                        {message.timestamp}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+
+                        {isTyping && <TypingIndicator />}
+                        <div ref={messagesEndRef} />
+                    </div>
+
+                    {/* Input Area */}
+                    <div className="p-4 border-t bg-card">
+                        <div className="flex gap-2">
+                            <Textarea
+                                value={inputMessage}
+                                onChange={(e) => setInputMessage(e.target.value)}
+                                onKeyPress={handleKeyPress}
+                                placeholder={`${selectedPersonalityData.name} ile sohbet edin...`}
+                                className="flex-1 resize-none"
+                                rows="1"
+                                style={{ minHeight: '40px', maxHeight: '120px' }}
+                            />
+                            <Button 
+                                onClick={handleSendMessage}
+                                disabled={!inputMessage.trim() || isTyping}
+                                size="icon"
+                                className="h-10 w-10"
+                            >
+                                ➤
+                            </Button>
+                        </div>
+                        
+                        {!showPersonalities && (
+                            <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
+                                <span>Enter ile gönder, Shift+Enter ile yeni satır</span>
+                                <Button 
+                                    variant="ghost" 
+                                    size="sm" 
+                                    onClick={() => setShowPersonalities(true)}
+                                    className="text-xs"
+                                >
+                                    🔄 Kişilik Değiştir
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Footer */}
+                    <footer className="p-2 text-center text-xs text-muted-foreground bg-muted/30">
+                        <div className="flex items-center justify-center gap-4">
+                            <span>🚀 SopForex AI v2.0</span>
+                            <span>•</span>
+                            <span>🤖 Multi-AI Platform</span>
+                            <span>•</span>
+                            <span>💝 Tamamen Ücretsiz</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+
+        // Features showcase component
+        function FeaturesShowcase() {
+            const features = [
+                { icon: '🧠', title: 'Multi-AI Integration', desc: 'OpenAI, Google Gemini, Ollama' },
+                { icon: '🎨', title: 'Photo Editor AI', desc: 'Profesyonel fotoğraf düzenleme' },
+                { icon: '🎯', title: 'Design AI Pro', desc: 'Logo ve tasarım uzmanı' },
+                { icon: '📊', title: 'Smart Analytics', desc: 'Kullanım istatistikleri' },
+                { icon: '💾', title: 'Chat Management', desc: 'Export/import, favoriler' },
+                { icon: '🔔', title: 'Real-time Notifications', desc: 'Canlı bildirimler' },
+                { icon: '📱', title: 'PWA Support', desc: 'Offline çalışma' },
+                { icon: '🌙', title: 'Dark/Light Theme', desc: 'Tema desteği' }
+            ];
+
+            return (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+                    {features.map((feature, index) => (
+                        <Card key={index} className="text-center hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+                            <CardContent className="p-4">
+                                <div className="text-2xl mb-2">{feature.icon}</div>
+                                <h3 className="font-semibold text-sm mb-1">{feature.title}</h3>
+                                <p className="text-xs text-muted-foreground">{feature.desc}</p>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [currentView, setCurrentView] = useState('chat');
+
+            return (
+                <ThemeProvider>
+                    <div className="min-h-screen bg-background">
+                        {currentView === 'chat' ? <ChatInterface /> : <FeaturesShowcase />}
+                    </div>
+                </ThemeProvider>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<App />, document.getElementById('app'));
+
+        // Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                console.log('✅ SW registered: ', registration);
+            }).catch(function(registrationError) {
+                console.log('❌ SW registration failed: ', registrationError);
+            });
+        }
+
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installButton = document.createElement('button');
+            installButton.textContent = '📱 Uygulamayı Yükle';
+            installButton.className = 'fixed bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-lg shadow-lg z-50';
+            installButton.onclick = () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('✅ PWA installed');
+                        }
+                        deferredPrompt = null;
+                        installButton.remove();
+                    });
+                }
+            };
+            document.body.appendChild(installButton);
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                installButton.remove();
+            }, 10000);
+        });
+    </script>
+
+    <!-- Service Worker -->
+    <script>
+        // Create service worker content
+        const swContent = `
+            const CACHE_NAME = 'sopforex-ai-v1';
+            const urlsToCache = [
+                '/',
+                '/manifest.json'
+            ];
+
+            self.addEventListener('install', function(event) {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(function(cache) {
+                            return cache.addAll(urlsToCache);
+                        })
+                );
+            });
+
+            self.addEventListener('fetch', function(event) {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(function(response) {
+                            if (response) {
+                                return response;
+                            }
+                            return fetch(event.request);
+                        }
+                    )
+                );
+            });
+        `;
+
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            const blob = new Blob([swContent], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl)
+                .then(registration => console.log('✅ SW registered'))
+                .catch(error => console.log('❌ SW registration failed'));
+        }
+    </script>
+
+    <!-- PWA Manifest -->
+    <script>
+        const manifestContent = {
+            "name": "SopForex AI - Advanced AI Platform",
+            "short_name": "SopForex AI",
+            "description": "Gelişmiş AI teknolojileri ile güçlendirilmiş sohbet platformu",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#3b82f6",
+            "orientation": "portrait-primary",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ],
+            "categories": ["productivity", "education", "entertainment"],
+            "lang": "tr"
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestContent)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
+        // UI Components
+        function Button({ children, onClick, variant = 'default', size = 'default', className = '', disabled = false, ...props }) {
+            const baseClasses = "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+            
+            const variants = {
+                default: "bg-primary text-primary-foreground hover:bg-primary/90",
+                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+                outline: "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+                secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+                ghost: "hover:bg-accent hover:text-accent-foreground",
+                link: "text-primary underline-offset-4 hover:underline"
+            };
+
+            const sizes = {
+                default: "h-10 px-4 py-2",
+                sm: "h-9 rounded-md px-3",
+                lg: "h-11 rounded-md px-8",
+                icon: "h-10 w-10"
+            };
+
+            return (
+                <button
+                    className={cn(baseClasses, variants[variant], sizes[size], className)}
+                    onClick={onClick}
+                    disabled={disabled}
+                    {...props}
+                >
+                    {children}
+                </button>
+            );
+        }
+
+        function Card({ children, className = '', ...props }) {
+            return (
+                <div className={cn("rounded-lg border bg-card text-card-foreground shadow-sm", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardHeader({ children, className = '', ...props }) {
+            return (
+                <div className={cn("flex flex-col space-y-1.5 p-6", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardTitle({ children, className = '', ...props }) {
+            return (
+                <div className={cn("text-2xl font-semibold leading-none tracking-tight", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardDescription({ children, className = '', ...props }) {
+            return (
+                <div className={cn("text-sm text-muted-foreground", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function CardContent({ children, className = '', ...props }) {
+            return (
+                <div className={cn("p-6 pt-0", className)} {...props}>
+                    {children}
+                </div>
+            );
+        }
+
+        function Input({ className = '', ...props }) {
+            return (
+                <input
+                    className={cn(
+                        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                        className
+                    )}
+                    {...props}
+                />
+            );
+        }
+
+        function Textarea({ className = '', ...props }) {
+            return (
+                <textarea
+                    className={cn(
+                        "flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                        className
+                    )}
+                    {...props}
+                />
+            );
+        }
+
+        function Badge({ children, variant = 'default', className = '' }) {
+            const variants = {
+                default: "bg-primary text-primary-foreground hover:bg-primary/80",
+                secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+                destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/80",
+                outline: "text-foreground border border-input"
+            };
+
+            return (
+                <div className={cn("inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2", variants[variant], className)}>
+                    {children}
+                </div>
+            );
+        }
+
+        // AI Personality data
+        const AI_PERSONALITIES = [
+            {
+                id: 'code-wizard',
+                name: 'Kod Sihirbazı',
+                icon: '🧙‍♂️',
+                description: 'Büyülü programlama çözümleri',
+                gradient: 'from-purple-500 to-pink-500',
+                personality: 'Programlamada sihirli çözümler üretir.'
+            },
+            {
+                id: 'vision-ai',
+                name: 'Görü AI',
+                icon: '👁️',
+                description: 'Fotoğraf analizi ve görsel zeka',
+                gradient: 'from-blue-500 to-cyan-500',
+                personality: 'Görsel analiz ve fotoğraf işleme uzmanı.'
+            },
+            {
+                id: 'storyteller',
+                name: 'Hikayeci',
+                icon: '📖',
+                description: 'Kitap okuma ve hikaye anlatma',
+                gradient: 'from-amber-500 to-orange-500',
+                personality: 'Kitap okur ve hikayeler anlatır.'
+            },
+            {
+                id: 'researcher',
+                name: 'Araştırmacı',
+                icon: '🔬',
+                description: 'Derinlemesine web araştırması',
+                gradient: 'from-green-500 to-emerald-500',
+                personality: 'Detaylı araştırma ve analiz yapar.'
+            },
+            {
+                id: 'creative-soul',
+                name: 'Yaratıcı Ruh',
+                icon: '🎨',
+                description: 'Sanat ve tasarım projeleri',
+                gradient: 'from-pink-500 to-rose-500',
+                personality: 'Yaratıcı projeler ve sanat eserleri üretir.'
+            },
+            {
+                id: 'friendly-companion',
+                name: 'Samimi Arkadaş',
+                icon: '🤗',
+                description: 'Dostane sohbet ve destek',
+                gradient: 'from-yellow-500 to-amber-500',
+                personality: 'Dostane ve destekleyici bir arkadaş.'
+            },
+            {
+                id: 'photo-editor',
+                name: 'Foto Edit AI',
+                icon: '🎨✨',
+                description: 'Lightroom/Photoshop rakibi düzenleme',
+                gradient: 'from-indigo-500 to-purple-500',
+                personality: 'Profesyonel fotoğraf düzenleme uzmanı.'
+            },
+            {
+                id: 'design-ai',
+                name: 'Design AI Pro',
+                icon: '🎯',
+                description: 'Minimalist profesyonel tasarım uzmanı',
+                gradient: 'from-teal-500 to-blue-500',
+                personality: 'Minimalist ve profesyonel tasarım uzmanı.'
+            }
+        ];
+
+        // Mock AI response function
+        function generateAIResponse(message, personality = 'friendly-companion') {
+            const responses = {
+                'code-wizard': [
+                    "🧙‍♂️ Büyülü bir çözüm buldum! İşte kodun:",
+                    "✨ Sihirli programlama büyüsü ile çözüyorum...",
+                    "🔮 Kod kristal küremde belirti! Hemen yazıyorum:"
+                ],
+                'vision-ai': [
+                    "👁️ Görsel analiz yapıyorum... İlginç detaylar görüyorum!",
+                    "🔍 Fotoğrafınızı inceliyorum ve şunu fark ediyorum:",
+                    "📸 Görsel zeka devrede! Analiz sonuçlarım:"
+                ],
+                'storyteller': [
+                    "📖 Bir zamanlar, uzak diyarlarda...",
+                    "🎭 Size harika bir hikaye anlatayım:",
+                    "📚 Bu konuda muhteşem bir kitap var, dinleyin:"
+                ],
+                'researcher': [
+                    "🔬 Derinlemesine araştırma yapıyorum...",
+                    "📊 Veriler şunu gösteriyor:",
+                    "🔍 Kapsamlı analiz sonucum:"
+                ],
+                'creative-soul': [
+                    "🎨 Yaratıcı ruhum coştu! İşte fikirlerim:",
+                    "✨ Sanatsal ilhamım şöyle:",
+                    "🌈 Renkli dünyamdan size:"
+                ],
+                'friendly-companion': [
+                    "🤗 Tabii canım! Sana yardım etmek için buradayım.",
+                    "😊 Ne güzel bir soru! Hemen cevaplayayım:",
+                    "💕 Seninle sohbet etmek çok keyifli!"
+                ],
+                'photo-editor': [
+                    "🎨✨ Fotoğrafınızı profesyonel düzeyde düzenliyorum!",
+                    "📷 Lightroom kalitesinde bir düzenleme yapacağım:",
+                    "✨ Fotoğraf editör modunda! Muhteşem sonuçlar geliyor:"
+                ],
+                'design-ai': [
+                    "🎯 Minimalist tasarım anlayışımla yaklaşıyorum:",
+                    "💼 Profesyonel tasarım önerilerim:",
+                    "✨ Sade ve etkili bir tasarım hazırlıyorum:"
+                ]
+            };
+
+            const personalityResponses = responses[personality] || responses['friendly-companion'];
+            const randomResponse = personalityResponses[Math.floor(Math.random() * personalityResponses.length)];
+            
+            // Simulate more contextual responses
+            let contextualResponse = "";
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('kod') || lowerMessage.includes('program')) {
+                contextualResponse = "İşte size yardımcı olacak kod örnekleri ve açıklamalar:";
+            } else if (lowerMessage.includes('fotoğraf') || lowerMessage.includes('resim')) {
+                contextualResponse = "Görsel analiz yapıyorum ve fotoğrafınız hakkında şunları söyleyebilirim:";
+            } else if (lowerMessage.includes('tasarım') || lowerMessage.includes('design')) {
+                contextualResponse = "Profesyonel tasarım önerilerim şöyle:";
+            } else if (lowerMessage.includes('hikaye') || lowerMessage.includes('kitap')) {
+                contextualResponse = "Size muhteşem bir hikaye anlatabilirim:";
+            } else {
+                contextualResponse = "Bu konuda size şunları önerebilirim:";
+            }
+
+            return `${randomResponse}\n\n${contextualResponse}\n\n• Sorununuzu anladım ve çözüm üzerinde çalışıyorum\n• Size en iyi yardımı sağlamak için elimden geleni yapacağım\n• Başka sorularınız varsa çekinmeden sorun!\n\nNe dersiniz, detaya inelim mi? 😊`;
+        }
+                          // Main Chat Component
+        function ChatInterface() {
+            const [messages, setMessages] = useState([]);
+            const [inputMessage, setInputMessage] = useState('');
+            const [selectedPersonality, setSelectedPersonality] = useState('friendly-companion');
+            const [isTyping, setIsTyping] = useState(false);
+            const [showPersonalities, setShowPersonalities] = useState(true);
+            const [settings, setSettings] = useState({
+                darkMode: false,
+                notifications: true,
+                autoScroll: true
+            });
+            const messagesEndRef = useRef(null);
+            const { theme, toggleTheme } = React.useContext(ThemeContext);
+
+            const scrollToBottom = () => {
+                if (settings.autoScroll && messagesEndRef.current) {
+                    messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+                }
+            };
+
+            useEffect(() => {
+                scrollToBottom();
+            }, [messages]);
+
+            const selectedPersonalityData = AI_PERSONALITIES.find(p => p.id === selectedPersonality);
+
+            const handleSendMessage = async () => {
+                if (!inputMessage.trim()) return;
+
+                const userMessage = {
+                    id: Date.now(),
+                    text: inputMessage,
+                    sender: 'user',
+                    timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                setMessages(prev => [...prev, userMessage]);
+                setInputMessage('');
+                setIsTyping(true);
+
+                // Hide personalities after first message
+                if (messages.length === 0) {
+                    setShowPersonalities(false);
+                }
+
+                // Simulate AI thinking time
+                await new Promise(resolve => setTimeout(resolve, 1000 + Math.random() * 2000));
+
+                const aiResponse = generateAIResponse(inputMessage, selectedPersonality);
+                const aiMessage = {
+                    id: Date.now() + 1,
+                    text: aiResponse,
+                    sender: 'ai',
+                    personality: selectedPersonalityData,
+                    timestamp: new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })
+                };
+
+                setIsTyping(false);
+                setMessages(prev => [...prev, aiMessage]);
+            };
+
+            const handleKeyPress = (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSendMessage();
+                }
+            };
+
+            const PersonalityCard = ({ personality, isSelected, onClick }) => (
+                <Card 
+                    className={cn(
+                        "ai-personality-card cursor-pointer transition-all duration-200 hover:shadow-lg hover:-translate-y-1",
+                        isSelected ? "ring-2 ring-primary shadow-lg" : ""
+                    )}
+                    onClick={onClick}
+                >
+                    <CardContent className="p-4">
+                        <div className={cn("w-12 h-12 rounded-full flex items-center justify-center text-2xl mb-3 bg-gradient-to-r", personality.gradient)}>
+                            {personality.icon}
+                        </div>
+                        <h3 className="font-semibold text-sm mb-1">{personality.name}</h3>
+                        <p className="text-xs text-muted-foreground">{personality.description}</p>
+                    </CardContent>
+                </Card>
+            );
+
+            const TypingIndicator = () => (
+                <div className="flex items-center gap-1 p-3">
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <div className="w-2 h-2 bg-primary rounded-full typing-dot"></div>
+                    <span className="ml-2 text-sm text-muted-foreground">
+                        {selectedPersonalityData.name} yazıyor...
+                    </span>
+                </div>
+            );
+
+            return (
+                <div className="flex flex-col h-screen bg-background">
+                    {/* Header */}
+                    <header className="flex items-center justify-between p-4 border-b bg-card">
+                        <div className="flex items-center gap-3">
+                            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white font-bold">
+                                🤖
+                            </div>
+                            <div>
+                                <h1 className="text-xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                                    SopForex AI
+                                </h1>
+                                <p className="text-sm text-muted-foreground">Advanced AI Platform</p>
+                            </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                            <Button variant="ghost" size="icon" onClick={toggleTheme}>
+                                {theme === 'light' ? '🌙' : '☀️'}
+                            </Button>
+                            <Badge variant="secondary">
+                                {selectedPersonalityData.name}
+                            </Badge>
+                        </div>
+                    </header>
+
+                    {/* AI Personalities Selection */}
+                    {showPersonalities && (
+                        <div className="p-4 bg-muted/30 border-b">
+                            <h2 className="text-lg font-semibold mb-4 text-center">🤖 AI Kişilik Seçimi</h2>
+                            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-3">
+                                {AI_PERSONALITIES.map((personality) => (
+                                    <PersonalityCard
+                                        key={personality.id}
+                                        personality={personality}
+                                        isSelected={selectedPersonality === personality.id}
+                                        onClick={() => setSelectedPersonality(personality.id)}
+                                    />
+                                ))}
+                            </div>
+                            <p className="text-center text-sm text-muted-foreground mt-4">
+                                🎯 Konuşma tarzınızı seçin ve sohbete başlayın!
+                            </p>
+                        </div>
+                    )}
+
+                    {/* Messages Area */}
+                    <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar">
+                        {messages.length === 0 && !showPersonalities && (
+                            <div className="text-center py-8">
+                                <div className="text-6xl mb-4">🤖</div>
+                                <h3 className="text-xl font-semibold mb-2">SopForex AI'a Hoş Geldiniz!</h3>
+                                <p className="text-muted-foreground">
+                                    Seçtiğiniz AI kişiliği: <strong>{selectedPersonalityData.name}</strong>
+                                </p>
+                                <p className="text-sm text-muted-foreground mt-2">
+                                    Sorularınızı yazın ve akıllı yanıtlar alın! 💭
+                                </p>
+                            </div>
+                        )}
+
+                        {messages.map((message) => (
+                            <div key={message.id} className={cn("flex fade-in", message.sender === 'user' ? 'justify-end' : 'justify-start')}>
+                                <div className={cn(
+                                    "max-w-[70%] rounded-lg p-3 chat-message",
+                                    message.sender === 'user' 
+                                        ? 'bg-primary text-primary-foreground' 
+                                        : 'bg-muted'
+                                )}>
+                                    {message.sender === 'ai' && message.personality && (
+                                        <div className="flex items-center gap-2 mb-2 pb-2 border-b border-border/50">
+                                            <span className="text-lg">{message.personality.icon}</span>
+                                            <span className="text-sm font-medium">{message.personality.name}</span>
+                                        </div>
+                                    )}
+                                    <div className="whitespace-pre-wrap">{message.text}</div>
+                                    <div className="text-xs opacity-70 mt-1">
+                                        {message.timestamp}
+                                    </div>
+                                </div>
+                            </div>
+                        ))}
+
+                        {isTyping && <TypingIndicator />}
+                        <div ref={messagesEndRef} />
+                    </div>
+
+                    {/* Input Area */}
+                    <div className="p-4 border-t bg-card">
+                        <div className="flex gap-2">
+                            <Textarea
+                                value={inputMessage}
+                                onChange={(e) => setInputMessage(e.target.value)}
+                                onKeyPress={handleKeyPress}
+                                placeholder={`${selectedPersonalityData.name} ile sohbet edin...`}
+                                className="flex-1 resize-none"
+                                rows="1"
+                                style={{ minHeight: '40px', maxHeight: '120px' }}
+                            />
+                            <Button 
+                                onClick={handleSendMessage}
+                                disabled={!inputMessage.trim() || isTyping}
+                                size="icon"
+                                className="h-10 w-10"
+                            >
+                                ➤
+                            </Button>
+                        </div>
+                        
+                        {!showPersonalities && (
+                            <div className="flex items-center justify-between mt-2 text-xs text-muted-foreground">
+                                <span>Enter ile gönder, Shift+Enter ile yeni satır</span>
+                                <Button 
+                                    variant="ghost" 
+                                    size="sm" 
+                                    onClick={() => setShowPersonalities(true)}
+                                    className="text-xs"
+                                >
+                                    🔄 Kişilik Değiştir
+                                </Button>
+                            </div>
+                        )}
+                    </div>
+
+                    {/* Footer */}
+                    <footer className="p-2 text-center text-xs text-muted-foreground bg-muted/30">
+                        <div className="flex items-center justify-center gap-4">
+                            <span>🚀 SopForex AI v2.0</span>
+                            <span>•</span>
+                            <span>🤖 Multi-AI Platform</span>
+                            <span>•</span>
+                            <span>💝 Tamamen Ücretsiz</span>
+                        </div>
+                    </footer>
+                </div>
+            );
+        }
+                    // Features showcase component
+        function FeaturesShowcase() {
+            const features = [
+                { icon: '🧠', title: 'Multi-AI Integration', desc: 'OpenAI, Google Gemini, Ollama' },
+                { icon: '🎨', title: 'Photo Editor AI', desc: 'Profesyonel fotoğraf düzenleme' },
+                { icon: '🎯', title: 'Design AI Pro', desc: 'Logo ve tasarım uzmanı' },
+                { icon: '📊', title: 'Smart Analytics', desc: 'Kullanım istatistikleri' },
+                { icon: '💾', title: 'Chat Management', desc: 'Export/import, favoriler' },
+                { icon: '🔔', title: 'Real-time Notifications', desc: 'Canlı bildirimler' },
+                { icon: '📱', title: 'PWA Support', desc: 'Offline çalışma' },
+                { icon: '🌙', title: 'Dark/Light Theme', desc: 'Tema desteği' }
+            ];
+
+            return (
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-4 p-4">
+                    {features.map((feature, index) => (
+                        <Card key={index} className="text-center hover:shadow-lg transition-all duration-200 hover:-translate-y-1">
+                            <CardContent className="p-4">
+                                <div className="text-2xl mb-2">{feature.icon}</div>
+                                <h3 className="font-semibold text-sm mb-1">{feature.title}</h3>
+                                <p className="text-xs text-muted-foreground">{feature.desc}</p>
+                            </CardContent>
+                        </Card>
+                    ))}
+                </div>
+            );
+        }
+
+        // Main App Component
+        function App() {
+            const [currentView, setCurrentView] = useState('chat');
+
+            return (
+                <ThemeProvider>
+                    <div className="min-h-screen bg-background">
+                        {currentView === 'chat' ? <ChatInterface /> : <FeaturesShowcase />}
+                    </div>
+                </ThemeProvider>
+            );
+        }
+
+        // Render the app
+        ReactDOM.render(<App />, document.getElementById('app'));
+
+        // Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                console.log('✅ SW registered: ', registration);
+            }).catch(function(registrationError) {
+                console.log('❌ SW registration failed: ', registrationError);
+            });
+        }
+
+        // PWA Install prompt
+        let deferredPrompt;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            
+            // Show install button
+            const installButton = document.createElement('button');
+            installButton.textContent = '📱 Uygulamayı Yükle';
+            installButton.className = 'fixed bottom-4 right-4 bg-primary text-primary-foreground px-4 py-2 rounded-lg shadow-lg z-50';
+            installButton.onclick = () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    deferredPrompt.userChoice.then((choiceResult) => {
+                        if (choiceResult.outcome === 'accepted') {
+                            console.log('✅ PWA installed');
+                        }
+                        deferredPrompt = null;
+                        installButton.remove();
+                    });
+                }
+            };
+            document.body.appendChild(installButton);
+            
+            // Auto-hide after 10 seconds
+            setTimeout(() => {
+                installButton.remove();
+            }, 10000);
+        });
+    </script>
+
+    <!-- Service Worker -->
+    <script>
+        // Create service worker content
+        const swContent = `
+            const CACHE_NAME = 'sopforex-ai-v1';
+            const urlsToCache = [
+                '/',
+                '/manifest.json'
+            ];
+
+            self.addEventListener('install', function(event) {
+                event.waitUntil(
+                    caches.open(CACHE_NAME)
+                        .then(function(cache) {
+                            return cache.addAll(urlsToCache);
+                        })
+                );
+            });
+
+            self.addEventListener('fetch', function(event) {
+                event.respondWith(
+                    caches.match(event.request)
+                        .then(function(response) {
+                            if (response) {
+                                return response;
+                            }
+                            return fetch(event.request);
+                        }
+                    )
+                );
+            });
+        `;
+
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            const blob = new Blob([swContent], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swUrl)
+                .then(registration => console.log('✅ SW registered'))
+                .catch(error => console.log('❌ SW registration failed'));
+        }
+    </script>
+
+    <!-- PWA Manifest -->
+    <script>
+        const manifestContent = {
+            "name": "SopForex AI - Advanced AI Platform",
+            "short_name": "SopForex AI",
+            "description": "Gelişmiş AI teknolojileri ile güçlendirilmiş sohbet platformu",
+            "start_url": "/",
+            "display": "standalone",
+            "background_color": "#ffffff",
+            "theme_color": "#3b82f6",
+            "orientation": "portrait-primary",
+            "icons": [
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>",
+                    "sizes": "192x192",
+                    "type": "image/svg+xml"
+                },
+                {
+                    "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>",
+                    "sizes": "512x512",
+                    "type": "image/svg+xml"
+                }
+            ],
+            "categories": ["productivity", "education", "entertainment"],
+            "lang": "tr"
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestContent)], { type: 'application/json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = manifestUrl;
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>      
